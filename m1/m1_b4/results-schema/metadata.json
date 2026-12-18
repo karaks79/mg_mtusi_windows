@@ -1,0 +1,187 @@
+{
+  "started_utc": "2026-12-18T20:42:37.329676+00:00",
+  "python": "3.13.14",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "packages": {
+    "ollama": "0.6.5",
+    "pydantic": "2.14.4"
+  },
+  "models": [
+    [
+      "ollama",
+      "qwen3:8b"
+    ],
+    [
+      "ollama",
+      "gemma3:1b"
+    ]
+  ],
+  "runs": 3,
+  "seed": 42,
+  "tasks": [
+    {
+      "id": "t01",
+      "text": "Заказ A-1042: оплата списалась дважды.",
+      "expected": {
+        "category": "payment",
+        "order_id": "A-1042"
+      }
+    },
+    {
+      "id": "t02",
+      "text": "Заказ B-2001 не доставили в обещанный день.",
+      "expected": {
+        "category": "delivery",
+        "order_id": "B-2001"
+      }
+    },
+    {
+      "id": "t03",
+      "text": "Как изменить язык интерфейса? Номера заказа нет.",
+      "expected": {
+        "category": "other",
+        "order_id": null
+      }
+    },
+    {
+      "id": "t04",
+      "text": "Карта отклонена при оплате. Заказ ещё не создан.",
+      "expected": {
+        "category": "payment",
+        "order_id": null
+      }
+    },
+    {
+      "id": "t05",
+      "text": "Курьер с заказом C-0037 не приехал.",
+      "expected": {
+        "category": "delivery",
+        "order_id": "C-0037"
+      }
+    },
+    {
+      "id": "t06",
+      "text": "Оплата прошла. По заказу D-9000 хочу изменить имя в профиле.",
+      "expected": {
+        "category": "other",
+        "order_id": "D-9000"
+      }
+    },
+    {
+      "id": "t07",
+      "text": "С картой всё в порядке, но курьер не выходит на связь. Номера заказа не знаю.",
+      "expected": {
+        "category": "delivery",
+        "order_id": null
+      }
+    },
+    {
+      "id": "t08",
+      "text": "Заказ E-5555 уже доставили, но деньги списали повторно.",
+      "expected": {
+        "category": "payment",
+        "order_id": "E-5555"
+      }
+    }
+  ],
+  "prompt": "Верните только JSON с полями category, order_id, summary. category: delivery для доставки, payment для оплаты, other для остального. Определите основную проблему, учитывайте отрицания. order_id: точный номер заказа из текста либо null, если его нет. summary: кратко по-русски, 1–160 символов. Не добавляйте другие поля. Не используйте Markdown. Текст обращения: ",
+  "num_ctx_local": 4096,
+  "max_output": 512,
+  "response_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "category": {
+        "enum": [
+          "delivery",
+          "payment",
+          "other"
+        ],
+        "title": "Category",
+        "type": "string"
+      },
+      "order_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Order Id"
+      },
+      "summary": {
+        "maxLength": 160,
+        "minLength": 1,
+        "title": "Summary",
+        "type": "string"
+      }
+    },
+    "required": [
+      "category",
+      "order_id",
+      "summary"
+    ],
+    "title": "Ticket",
+    "type": "object"
+  },
+  "thinking": "disabled",
+  "temperature": "local=0; cloud omitted",
+  "protocol": "sequential model blocks; probe and warmup excluded from steady summary",
+  "ollama_models": {
+    "models": [
+      {
+        "name": "qwen3:8b",
+        "model": "qwen3:8b",
+        "modified_at": "2026-12-18T23:41:22.567805+03:00",
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "size": 5225388164,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "8.2B",
+          "quantization_level": "Q4_K_M"
+        }
+      },
+      {
+        "name": "text-to-sql-gemma3-1b:latest",
+        "model": "text-to-sql-gemma3-1b:latest",
+        "modified_at": "2026-12-18T19:13:21.965225+03:00",
+        "digest": "1391a85740086029da05934687ec5312d0c4ad93be04512da4bd5ab9110b0732",
+        "size": 806078280,
+        "details": {
+          "parent_model": "gemma3:1b",
+          "format": "gguf",
+          "family": "gemma3",
+          "families": [
+            "gemma3"
+          ],
+          "parameter_size": "999.89M",
+          "quantization_level": "Q4_K_M"
+        }
+      },
+      {
+        "name": "gemma3:1b",
+        "model": "gemma3:1b",
+        "modified_at": "2026-12-14T23:25:30.004497+03:00",
+        "digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+        "size": 806067407,
+        "details": {
+          "parent_model": "dhiltgen/gemma3:1b-it-q4_K_M-llamacpp",
+          "format": "gguf",
+          "family": "gemma3",
+          "families": [
+            "gemma3"
+          ],
+          "parameter_size": "999.89M",
+          "quantization_level": "Q4_K_M"
+        }
+      }
+    ]
+  },
+  "ollama_version": "ollama version is 0.40.23"
+}

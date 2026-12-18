@@ -1,0 +1,32 @@
+[
+  {
+    "model": "gemma3:1b",
+    "attempts": 24,
+    "completed": 24,
+    "passed": 0,
+    "quality": 0.0,
+    "completion_rate": 1.0,
+    "median_ttft_s": 1.2372950500030129,
+    "median_total_s": 2.7989325000016834,
+    "p95_total_s": 3.0905113000044366,
+    "effective_output_tok_s": 16.103682933069894,
+    "engine_output_tok_s": 28.847733146736445,
+    "known_model_cost_usd": null,
+    "cost_coverage": "0/24"
+  },
+  {
+    "model": "qwen3:8b",
+    "attempts": 24,
+    "completed": 24,
+    "passed": 21,
+    "quality": 0.875,
+    "completion_rate": 1.0,
+    "median_ttft_s": 1.655665800000861,
+    "median_total_s": 9.245493149999675,
+    "p95_total_s": 10.827947700003278,
+    "effective_output_tok_s": 4.139877972982841,
+    "engine_output_tok_s": 5.044209271151589,
+    "known_model_cost_usd": null,
+    "cost_coverage": "0/24"
+  }
+]
