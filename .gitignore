@@ -24,3 +24,6 @@ logs/
 # Файлы операционной системы
 .DS_Store
 Thumbs.db
+
+# Промежуточные результаты экспериментов
+**/results/comparison_results_*.txt

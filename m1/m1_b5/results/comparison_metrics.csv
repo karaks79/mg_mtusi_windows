@@ -1,0 +1,4 @@
+﻿model,embedding_dimension,hit_at_1,hit_at_1_percent,hit_at_3,hit_at_3_percent
+sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,384,6,60%,9,90%
+sentence-transformers/paraphrase-multilingual-mpnet-base-v2,768,7,70%,10,100%
+sentence-transformers/distiluse-base-multilingual-cased-v2,512,6,60%,9,90%
